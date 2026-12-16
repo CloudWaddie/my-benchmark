@@ -1,0 +1,111 @@
+seconds,effect,strength
+0.890,cassette eject,medium
+3.170,cassette into well,medium
+3.902,cassette lid,medium
+6.280,cassette play,medium
+13.250,cassette stop,medium
+14.990,footstep,soft
+28.510,footstep,soft
+29.030,footstep,soft
+34.120,footstep,soft
+34.530,footstep,soft
+37.610,lamp switch,light
+39.510,cassette eject,medium
+45.820,cassette into well,medium
+46.552,cassette lid,medium
+49.650,cassette rewind,medium
+52.210,cassette stop,medium
+55.010,elastic snap,light
+58.830,footstep,soft
+59.320,footstep,soft
+72.160,footstep,soft
+74.820,cassette record,medium
+106.930,cassette stop,medium
+107.580,cassette rewind,medium
+109.730,cassette stop,medium
+111.170,cassette record,medium
+146.140,cassette stop,medium
+146.480,cassette rewind,medium
+148.460,cassette stop,medium
+149.400,cassette record,medium
+157.720,cassette stop,medium
+158.280,cassette record,medium
+165.050,cassette stop,medium
+165.440,cassette record,medium
+171.730,cassette stop,medium
+172.030,cassette record,medium
+176.520,cassette stop,medium
+176.770,cassette record,medium
+180.280,cassette stop,medium
+180.530,cassette record,medium
+190.990,cassette stop,medium
+194.400,footstep,soft
+198.000,bow strikes music stand,firm
+200.300,footstep,soft
+206.230,footstep,soft
+213.680,footstep,soft
+216.980,footstep,soft
+217.310,footstep,soft
+217.620,footstep,soft
+217.900,footstep,soft
+218.140,footstep,soft
+218.370,footstep,soft
+218.610,footstep,soft
+218.860,footstep,soft
+219.130,footstep,soft
+219.380,footstep,soft
+219.680,footstep,soft
+219.990,footstep,soft
+220.040,cassette record,medium
+220.630,footstep,soft
+220.940,footstep,soft
+221.290,footstep,soft
+222.000,front door / live,firm
+225.320,bare foot / tiles,soft
+225.660,bare foot / tiles,soft
+226.000,bare foot / tiles,soft
+226.290,bare foot / tiles,soft
+226.560,bare foot / tiles,soft
+226.820,bare foot / tiles,soft
+227.080,bare foot / tiles,soft
+227.350,bare foot / tiles,soft
+227.640,bare foot / tiles,soft
+228.000,bare foot / tiles,soft
+228.280,bare foot / tiles,soft
+228.560,bare foot / tiles,soft
+228.810,bare foot / tiles,soft
+245.820,bare foot / tiles,soft
+246.410,bare foot / tiles,soft
+247.030,bare foot / tiles,soft
+247.580,bare foot / tiles,soft
+248.000,springboard takeoff,firm
+249.410,water entry,firm
+256.950,water entry,firm
+257.000,below surface,soft
+275.000,surface breaks,medium
+288.747,bare foot / tiles,soft
+289.567,bare foot / tiles,soft
+290.327,bare foot / tiles,soft
+290.967,bare foot / tiles,soft
+291.647,bare foot / tiles,soft
+292.327,bare foot / tiles,soft
+298.840,bare foot / tiles,soft
+299.530,bare foot / tiles,soft
+300.160,bare foot / tiles,soft
+300.810,bare foot / tiles,soft
+301.380,bare foot / tiles,soft
+302.000,springboard takeoff,firm
+306.000,water entry / below surface,firm
+326.000,cut to autumn,stop
+361.320,drawer reaches stop,medium
+362.430,cassette case,light
+366.480,cassette eject,medium
+368.360,cassette into well,medium
+369.092,cassette lid,medium
+371.120,cassette rewind,medium
+380.790,cassette stop,medium
+382.370,cassette play,medium
+384.000,same front door / tape,medium
+452.360,violin case catch,light
+452.980,violin case catch,light
+526.300,cassette auto-stop,firm
