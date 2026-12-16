@@ -1,0 +1,177 @@
+seconds,effect,strength
+2.540,keys,light
+5.300,seat takes weight,soft
+7.270,door closes,firm
+9.150,starter motor,medium
+17.400,seat takes weight,soft
+22.500,passing car,soft
+30.170,bridge joint (+ rear axle 0.156s later),medium
+31.710,bridge joint (+ rear axle 0.156s later),medium
+33.250,bridge joint (+ rear axle 0.156s later),medium
+34.790,bridge joint (+ rear axle 0.156s later),medium
+36.330,bridge joint (+ rear axle 0.156s later),medium
+37.870,bridge joint (+ rear axle 0.156s later),medium
+38.910,passing car,soft
+45.800,seat takes weight,soft
+56.000,indicator (+ tock 0.317s later),light
+56.734,indicator (+ tock 0.317s later),light
+57.468,indicator (+ tock 0.317s later),light
+58.202,indicator (+ tock 0.317s later),light
+58.936,indicator (+ tock 0.317s later),light
+59.670,indicator (+ tock 0.317s later),light
+60.404,indicator (+ tock 0.317s later),light
+67.270,small mechanical click,light
+68.410,keys,light
+69.420,latch,medium
+72.080,door closes,firm
+73.560,latch,medium
+75.860,seat takes weight,soft
+79.080,seat takes weight,soft
+82.180,door closes,firm
+83.237,footfall,soft
+83.894,footfall,soft
+84.505,footfall,soft
+85.171,footfall,soft
+85.827,footfall,soft
+86.475,footfall,soft
+87.146,footfall,soft
+87.775,footfall,soft
+88.459,footfall,soft
+89.070,footfall,soft
+89.695,footfall,soft
+90.384,footfall,soft
+90.972,footfall,soft
+91.620,footfall,soft
+92.310,footfall,soft
+93.004,footfall,soft
+93.620,footfall,soft
+94.286,footfall,soft
+94.943,footfall,soft
+95.509,footfall,soft
+96.164,footfall,soft
+96.832,footfall,soft
+97.516,footfall,soft
+98.167,footfall,soft
+99.760,keys,light
+101.260,latch,medium
+108.130,latch,medium
+111.080,footfall,soft
+111.770,footfall,soft
+112.460,footfall,soft
+113.150,footfall,soft
+113.840,footfall,soft
+115.480,door closes,firm
+122.800,bridge joint (+ rear axle 0.146s later),medium
+124.120,bridge joint (+ rear axle 0.146s later),medium
+126.130,keys,light
+127.330,door closes,firm
+128.800,passing car,soft
+130.000,indicator (+ tock 0.317s later),light
+130.734,indicator (+ tock 0.317s later),light
+131.468,indicator (+ tock 0.317s later),light
+135.120,seat takes weight,soft
+137.000,passing car,soft
+139.110,keys,light
+142.290,door closes,firm
+144.200,passing car,soft
+146.700,bridge joint (+ rear axle 0.123s later),medium
+147.560,bridge joint (+ rear axle 0.123s later),medium
+148.420,bridge joint (+ rear axle 0.123s later),medium
+149.280,bridge joint (+ rear axle 0.123s later),medium
+150.280,passing car,soft
+152.630,door closes,firm
+155.100,bridge joint (+ rear axle 0.111s later),medium
+155.700,bridge joint (+ rear axle 0.111s later),medium
+156.300,bridge joint (+ rear axle 0.111s later),medium
+156.900,bridge joint (+ rear axle 0.111s later),medium
+157.500,bridge joint (+ rear axle 0.111s later),medium
+157.530,passing car,soft
+161.610,keys,light
+163.480,seat takes weight,soft
+165.510,small mechanical click,light
+166.200,door closes,firm
+167.200,starter motor,medium
+174.400,indicator (+ tock 0.317s later),light
+175.134,indicator (+ tock 0.317s later),light
+175.868,indicator (+ tock 0.317s later),light
+176.602,indicator (+ tock 0.317s later),light
+177.336,indicator (+ tock 0.317s later),light
+180.870,seat takes weight,soft
+182.400,passing car,soft
+187.250,bridge joint (+ rear axle 0.167s later),medium
+188.930,bridge joint (+ rear axle 0.167s later),medium
+190.610,bridge joint (+ rear axle 0.167s later),medium
+192.290,bridge joint (+ rear axle 0.167s later),medium
+193.970,bridge joint (+ rear axle 0.167s later),medium
+199.400,indicator (+ tock 0.317s later),light
+200.134,indicator (+ tock 0.317s later),light
+200.868,indicator (+ tock 0.317s later),light
+201.602,indicator (+ tock 0.317s later),light
+202.336,indicator (+ tock 0.317s later),light
+205.320,seat takes weight,soft
+209.600,passing car,soft
+219.800,indicator (+ tock 0.317s later),light
+220.534,indicator (+ tock 0.317s later),light
+221.268,indicator (+ tock 0.317s later),light
+222.002,indicator (+ tock 0.317s later),light
+222.736,indicator (+ tock 0.317s later),light
+223.470,indicator (+ tock 0.317s later),light
+223.740,passing car,soft
+224.204,indicator (+ tock 0.317s later),light
+225.680,seat takes weight,soft
+230.900,keys reversed,light
+232.600,bridge joint (+ rear axle 0.138s later),medium
+233.940,bridge joint (+ rear axle 0.138s later),medium
+235.280,bridge joint (+ rear axle 0.138s later),medium
+236.620,bridge joint (+ rear axle 0.138s later),medium
+237.960,bridge joint (+ rear axle 0.138s later),medium
+241.300,passing car,soft
+243.400,keys reversed,light
+245.000,indicator (+ tock 0.317s later),light
+245.734,indicator (+ tock 0.317s later),light
+246.468,indicator (+ tock 0.317s later),light
+247.202,indicator (+ tock 0.317s later),light
+247.936,indicator (+ tock 0.317s later),light
+248.100,passing car,soft
+248.670,indicator (+ tock 0.317s later),light
+253.710,keys reversed,light
+254.620,bridge joint (+ rear axle 0.111s later),medium
+255.540,bridge joint (+ rear axle 0.111s later),medium
+256.460,bridge joint (+ rear axle 0.111s later),medium
+257.380,bridge joint (+ rear axle 0.111s later),medium
+259.300,passing car,soft
+261.500,keys reversed,light
+261.900,bridge joint (+ rear axle 0.106s later),medium
+263.500,passing car,soft
+264.400,bridge joint (+ rear axle 0.106s later),medium
+265.300,keys reversed,light
+266.750,bridge joint (+ rear axle 0.106s later),medium
+267.500,passing car,soft
+268.600,keys reversed,light
+268.690,bridge joint (+ rear axle 0.106s later),medium
+270.370,bridge joint (+ rear axle 0.106s later),medium
+270.400,passing car,soft
+271.160,keys reversed,light
+271.740,bridge joint (+ rear axle 0.106s later),medium
+272.300,passing car,soft
+272.800,bridge joint (+ rear axle 0.106s later),medium
+273.250,keys reversed,light
+273.640,bridge joint (+ rear axle 0.106s later),medium
+273.800,passing car,soft
+274.310,bridge joint (+ rear axle 0.106s later),medium
+274.420,keys reversed,light
+274.820,bridge joint (+ rear axle 0.106s later),medium
+275.000,hard cut to stillness,stop
+280.100,small mechanical click,light
+281.050,seat takes weight,soft
+287.390,seat takes weight,soft
+290.080,seat takes weight,soft
+294.710,seat takes weight,soft
+300.640,seat takes weight,soft
+313.540,seat takes weight,soft
+315.210,small mechanical click,light
+328.830,seat takes weight,soft
+343.340,seat takes weight,soft
+359.150,keys,light
+371.500,passing car,soft
+378.130,small mechanical click,light

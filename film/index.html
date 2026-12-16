@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a1826">
+  <meta name="description" content="The Long Way Home — an animated short film in ink, light and sound.">
+  <title>The Long Way Home</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="film.css">
+</head>
+<body data-state="title">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="triangle" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.6q0-2 1.8-1L20 11q1.6 1 0 2L7.8 20.4q-1.8 1-1.8-1Z"/></symbol>
+    <symbol id="bars" viewBox="0 0 24 24"><path stroke-width="4" stroke-linecap="round" d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/></symbol>
+    <symbol id="headphones" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0118 0v4M3 15q0-2 2-2h2v8H5q-2 0-2-2zm18 0q0-2-2-2h-2v8h2q2 0 2-2z"/></symbol>
+  </svg>
+  <main>
+    <div id="landscape"><canvas id="poster" aria-hidden="true"></canvas></div>
+    <canvas id="screen" aria-hidden="true"></canvas>
+    <canvas id="atmosphere" aria-hidden="true"></canvas>
+    <div id="shade"></div>
+    <section id="opening">
+      <div class="titles">
+        <div class="japanese" lang="ja"><span>遠まわりの帰り道</span><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="3" fill="#dc4831" stroke="none"/><path d="M6 7h16M6 10h16M14 5v7M7 14q4-1 5 0v7H7v-5m9-2h5v7h-5z" stroke="#fff0d3"/></svg></div>
+        <h1>The Long <br>Way <i>Home</i></h1>
+        <button id="start" aria-label="Play film, 6 minutes 36 seconds">
+          <span class="disc"><svg><use href="#triangle"/></svg></span>
+          <span id="playLabel">Play film</span><span class="duration">06:36</span>
+        </button>
+      </div>
+      <div class="advice"><svg><use href="#headphones"/></svg>Headphones recommended</div>
+    </section>
+    <div id="line" role="status" aria-live="polite"></div>
+    <div id="top">
+      <button id="mark" aria-label="Film credits"><img src="mark.svg" alt="" width="51" height="51"></button>
+      <button id="back" aria-label="Back to title"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>The Long Way Home</button>
+      <div class="tools">
+        <button id="haptic" hidden aria-label="Vibration" aria-pressed="true" title="Vibration"><svg viewBox="0 0 24 24"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.5 8v8M1 10v4M19.5 8v8M23 10v4"/></svg></button>
+        <button id="sound" aria-label="Sound" aria-pressed="true"><span class="wave" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span id="soundLabel">Sound on</span></button>
+        <button id="full" aria-label="Enter fullscreen" title="Fullscreen"><svg><use href="#expand"/></svg></button>
+      </div>
+    </div>
+    <div id="playback">
+      <button id="toggle" aria-label="Pause"><svg><use href="#bars"/></svg></button>
+      <time id="elapsed">00:00</time>
+      <input id="seek" type="range" min="0" max="396" step="0.1" value="0" aria-label="Film position">
+      <time>06:36</time>
+    </div>
+    <div id="notice" role="alert"></div>
+    <dialog aria-label="Film credits">
+      <form method="dialog"><button aria-label="Close credits">×</button></form>
+      <h2>The Long Way Home</h2>
+      <p>A film drawn in code. Every performance unfolds in your browser. Touch or move through the light, or simply watch.</p>
+      <h3>Original score</h3>
+      <p>Piano and chamber strings, composed for this film.</p>
+      <p>Adapted samples from <a href="https://archive.org/details/SalamanderGrandPianoV3" target="_blank" rel="noopener">Salamander Grand Piano v3</a> by Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>) and <a href="https://github.com/sgossner/VSCO-2-CE" target="_blank" rel="noopener">VSCO 2 Community Edition</a> by Sam Gossner and Simon Dalzell (CC0).</p>
+    </dialog>
+    <audio preload="metadata" src="soundtrack.mp3"></audio>
+  </main>
+  <script type="module" src="player.js"></script>
+</body>
+</html>

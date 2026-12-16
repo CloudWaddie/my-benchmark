@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+node_modules/
+/score/*.flac
+/score/*.mp3
+/foley/*.mp3
+/the-long-way-home.html
+/the-long-way-home-source.zip
