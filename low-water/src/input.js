@@ -8,7 +8,8 @@ export function controls(view,ui,pause,finish){
   const canvas=ui('valley')
   const locked=()=>document.pointerLockElement===canvas
   const notice=ui('capture'),retry=ui('lock'),message=ui('lockStatus')
-  let captured=false,mouseLook=!touch
+  let captured=false,mouseLook=!touch||matchMedia('(any-pointer:fine)').matches
+  let mouseX,mouseY,lastPointerTime=-Infinity
   let timer
   function blocked(){
     clearTimeout(timer)
@@ -21,6 +22,7 @@ export function controls(view,ui,pause,finish){
   }
   function capture(event){
     if(event?.pointerType)mouseLook=event.pointerType==='mouse'
+    if(event?.type==='keydown')mouseLook=true
     if(!mouseLook||!active()||locked())return
     if(!canvas.requestPointerLock)return blocked()
     clearTimeout(timer)
@@ -32,6 +34,7 @@ export function controls(view,ui,pause,finish){
     clearTimeout(timer)
     const wasCaptured=captured
     captured=locked()
+    mouseX=mouseY=undefined
     notice.hidden=true
     document.body.classList.toggle('captured',captured)
     if(captured&&!active())document.exitPointerLock()
@@ -49,6 +52,7 @@ export function controls(view,ui,pause,finish){
   }
   function release(){
     clearTimeout(timer)
+    mouseX=mouseY=undefined
     notice.hidden=true
     if(locked())document.exitPointerLock()
     jx=jy=vx=vz=0
@@ -71,6 +75,7 @@ export function controls(view,ui,pause,finish){
   }
   document.addEventListener('pointerdown',e=>{
     if(!active()||e.button!==0||locked())return
+    if(e.pointerType==='mouse')mouseLook=true
     if(stick.contains(e.target)){
       if(stickId!==null)return
       stickId=e.pointerId
@@ -90,11 +95,25 @@ export function controls(view,ui,pause,finish){
     view.pitch=Math.max(-1.38,Math.min(1.36,view.pitch-dy))
     if(Math.abs(dx)+Math.abs(dy)>.001)turned=true
   }
-  document.addEventListener('mousemove',e=>{
-    if(!active()||(!locked()&&(!mouseLook||e.target!==canvas||e.buttons)))return
-    turn(e.movementX*.0026,e.movementY*.0026)
-  })
+  function mouse(e){
+    if(!active()||e.sourceCapabilities?.firesTouchEvents)return
+    const dx=e.movementX||0,dy=e.movementY||0
+    if(e.type==='pointermove'){
+      mouseLook=true
+      if(locked()&&!dx&&!dy)return
+      lastPointerTime=e.timeStamp
+    }else if(e.timeStamp===lastPointerTime)return
+    if(locked()){
+      turn(dx*.0026,dy*.0026)
+    }else if(mouseLook&&!e.buttons){
+      if(mouseX!==undefined)turn((e.clientX-mouseX)*.0042,(e.clientY-mouseY)*.0042)
+      else turn(dx*.0042,dy*.0042)
+    }
+    mouseX=e.clientX;mouseY=e.clientY
+  }
+  addEventListener('mousemove',mouse,true)
   document.addEventListener('pointermove',e=>{
+    if(e.pointerType==='mouse')mouse(e)
     if(!active()||locked())return
     if(e.pointerId===stickId)return joystick(e)
     if(e.pointerId!==lookId)return
