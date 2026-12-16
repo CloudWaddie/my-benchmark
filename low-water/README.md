@@ -21,7 +21,7 @@ npm run dev
 | Pause and map | M or Esc | Map icon |
 | Toggle sound | V | Sound icon |
 
-Starting or resuming with the mouse captures it for free look. Esc releases it and pauses. Click **Keep walking** to recapture it. If the browser blocks mouse capture, allow it in site settings, then click **Capture mouse** or press L. You can still move over the scene to look. Press Enter when prompted at the end of the walk.
+Starting or resuming with the mouse captures it for free look. Esc releases it and pauses. Click **Keep walking** to recapture it. If the browser blocks mouse capture, allow it in site settings, then click **Capture mouse** or press L. If capture succeeds but your browser sends no movement, press L to switch to free cursor mode. Move over the scene to look or hold the cursor near an edge to keep turning. Press L again to recapture. Press Enter when prompted at the end of the walk.
 
 Follow the little footprints and compass, or leave the path at any time. The map shows the main destination and small dots for other memories. Hold Remember anywhere to see the living town. At a lit diamond, one press carries the memory through the story; press again to return to the present. The last action is explicit; wander as long as you want before then. Leaving for the title resets the walk. Vibration is optional in supported Android browsers.
 

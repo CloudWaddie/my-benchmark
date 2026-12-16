@@ -43,6 +43,7 @@ footer{position:absolute;left:var(--x);bottom:var(--base);right:var(--x);justify
 #capture{position:absolute;top:calc(var(--y) + 54px);right:var(--x);background:#091015dc;max-width:min(265px,82vw);padding:6px 15px 13px;color:var(--paper)}
 #capture button{color:var(--ember);font-size:20px}
 #lockStatus{display:block;font:12px/1.45 Chart,monospace}
+#motionReport{position:absolute;left:var(--x);top:calc(var(--y) + 64px);white-space:pre;background:#0a1115ed;padding:10px 12px;font:12px/1.6 Chart,monospace}
 #compass{position:absolute;top:var(--y);left:var(--x);height:44px;text-shadow:0 1px 5px black;gap:10px}
 #compass.quiet{opacity:.32}
 #arrow{font-size:24px;display:inline-flex;align-items:center;justify-content:center;height:34px;width:34px;line-height:1}

@@ -26,6 +26,7 @@
     <button id="map" aria-label="Map and pause"><svg viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg></button>
   </div>
   <section id="walk">
+    <output id="motionReport" hidden></output>
     <div id="capture" hidden>
       <button id="lock">Capture mouse</button>
       <span role="status" id="lockStatus"></span>
@@ -48,6 +49,7 @@
       <p class="keys"></p>
       <label><input type="checkbox" id="steady"> Reduce motion</label>
       <label><input type="checkbox" id="toggle"> Tap to remember</label>
+      <label id="mouseOption"><input type="checkbox" id="mouseLock" checked> Capture mouse</label>
       <label id="buzzOption"><input type="checkbox" id="buzz" checked> Vibration</label>
       <div class="actions"><button id="resume">Keep walking</button><button id="exit">Title</button></div>
     </section>

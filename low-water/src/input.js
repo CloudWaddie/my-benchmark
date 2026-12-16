@@ -9,11 +9,21 @@ export function controls(view,ui,pause,finish){
   const locked=()=>document.pointerLockElement===canvas
   const notice=ui('capture'),retry=ui('lock'),message=ui('lockStatus')
   let captured=false,mouseLook=!touch||matchMedia('(any-pointer:fine)').matches
-  let mouseX,mouseY,lastPointerTime=-Infinity
+  const lockOption=ui('mouseLock'),report=ui('motionReport')
+  report.hidden=!new URLSearchParams(location.search).has('input')
+  ui('mouseOption').hidden=!canvas.requestPointerLock||!mouseLook
+  const delta=()=>({x:0,y:0,events:0,travel:0})
+  const streams={mousemove:delta(),pointermove:delta(),pointerrawupdate:delta()}
+  let mouseX,mouseY,frames=0,travel=0,method='waiting'
+  function clearMouse(){
+    mouseX=mouseY=undefined
+    for(const stream of Object.values(streams))stream.x=stream.y=0
+  }
   let timer
   function blocked(){
     clearTimeout(timer)
-    if(!mouseLook||!active()||locked())return
+    if(!mouseLook||!active()||locked()||!lockOption.checked)return
+    ui('mouseOption').hidden=!canvas.requestPointerLock
     notice.hidden=false
     retry.hidden=!canvas.requestPointerLock
     message.textContent=!canvas.requestPointerLock?'Mouse capture unavailable. Use a desktop browser or the arrow keys.':
@@ -27,18 +37,24 @@ export function controls(view,ui,pause,finish){
     if(!canvas.requestPointerLock)return blocked()
     clearTimeout(timer)
     timer=setTimeout(blocked,1800)
-    try{canvas.requestPointerLock()?.catch(blocked)}catch{blocked()}
+    try{
+      const request=canvas.requestPointerLock({unadjustedMovement:true})
+      request?.catch(error=>{
+        if(error.name!=='NotSupportedError'||!active())return blocked()
+        return canvas.requestPointerLock()
+      }).catch(blocked)
+    }catch{blocked()}
   }
   document.addEventListener('pointerlockerror',blocked)
   document.addEventListener('pointerlockchange',()=>{
     clearTimeout(timer)
     const wasCaptured=captured
     captured=locked()
-    mouseX=mouseY=undefined
+    clearMouse()
     notice.hidden=true
     document.body.classList.toggle('captured',captured)
     if(captured&&!active())document.exitPointerLock()
-    if(wasCaptured&&!captured&&active())pause()
+    if(wasCaptured&&!captured&&active()&&lockOption.checked)pause()
   })
   retry.onclick=event=>{capture(event);retry.blur()}
   canvas.addEventListener('click',capture)
@@ -52,7 +68,7 @@ export function controls(view,ui,pause,finish){
   }
   function release(){
     clearTimeout(timer)
-    mouseX=mouseY=undefined
+    clearMouse()
     notice.hidden=true
     if(locked())document.exitPointerLock()
     jx=jy=vx=vz=0
@@ -96,24 +112,46 @@ export function controls(view,ui,pause,finish){
     if(Math.abs(dx)+Math.abs(dy)>.001)turned=true
   }
   function mouse(e){
-    if(!active()||e.sourceCapabilities?.firesTouchEvents)return
-    const dx=e.movementX||0,dy=e.movementY||0
-    if(e.type==='pointermove'){
-      mouseLook=true
-      if(locked()&&!dx&&!dy)return
-      lastPointerTime=e.timeStamp
-    }else if(e.timeStamp===lastPointerTime)return
+    if(!active()||e.pointerType&&e.pointerType!=='mouse')return
+    const stream=streams[e.type]
+    stream.events++
     if(locked()){
-      turn(dx*.0026,dy*.0026)
-    }else if(mouseLook&&!e.buttons){
-      if(mouseX!==undefined)turn((e.clientX-mouseX)*.0042,(e.clientY-mouseY)*.0042)
-      else turn(dx*.0042,dy*.0042)
+      const x=e.movementX||0,y=e.movementY||0
+      stream.x+=x;stream.y+=y
+      stream.travel+=Math.abs(x)+Math.abs(y)
+      return
+    }
+    if(e.type==='pointerrawupdate'||e.sourceCapabilities?.firesTouchEvents)return
+    if(e.pointerType==='mouse')mouseLook=true
+    if(!mouseLook)return
+    if(!e.buttons){
+      const dx=mouseX===undefined?e.movementX||0:e.clientX-mouseX
+      const dy=mouseY===undefined?e.movementY||0:e.clientY-mouseY
+      turn(dx*.0042,dy*.0042)
     }
     mouseX=e.clientX;mouseY=e.clientY
   }
-  addEventListener('mousemove',mouse,true)
+  for(const type of Object.keys(streams))addEventListener(type,mouse,true)
+  function mouseFrame(dt){
+    if(locked()){
+      for(const [name,stream] of Object.entries(streams)){
+        if(!stream.x&&!stream.y)continue
+        method=name
+        travel+=Math.abs(stream.x)+Math.abs(stream.y)
+        turn(stream.x*.0026,stream.y*.0026)
+        break
+      }
+      clearMouse()
+    }else if(mouseLook&&mouseX!==undefined&&!lockOption.checked){
+      const edge=x=>Math.sign(x)*Math.max(0,Math.abs(x)-.84)/.16
+      turn(edge(2*mouseX/innerWidth-1)*dt*2.2,edge(2*mouseY/innerHeight-1)*dt*1.25)
+    }
+    if(!report.hidden){
+      const data=Object.entries(streams).map(([k,s])=>`${k}: ${s.events} / ${Math.round(s.travel)}px`)
+      report.textContent=[`Frame ${++frames} · ${locked()?'locked':'free'}`,...data,`${method} · ${Math.round(travel)}px`,`Yaw ${view.yaw.toFixed(2)} · pitch ${view.pitch.toFixed(2)}`].join('\n')
+    }
+  }
   document.addEventListener('pointermove',e=>{
-    if(e.pointerType==='mouse')mouse(e)
     if(!active()||locked())return
     if(e.pointerId===stickId)return joystick(e)
     if(e.pointerId!==lookId)return
@@ -140,7 +178,11 @@ export function controls(view,ui,pause,finish){
     if(!active()||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey)return
     if(['Space','Enter'].includes(e.code)&&e.target.closest('button,input'))return
     if(['KeyM','Escape','KeyP'].includes(e.code)){e.preventDefault();if(!e.repeat)pause();return}
-    if(e.code==='KeyL'&&!e.repeat)capture()
+    if(e.code==='KeyL'&&!e.repeat){
+      lockOption.checked=!locked()
+      if(locked())document.exitPointerLock()
+      else capture(e)
+    }
     if(e.code==='KeyV'&&!e.repeat)ui('sound').click()
     if(e.code==='Enter'&&!ui('finish').hidden){e.preventDefault();if(!e.repeat)finish();return}
     if(e.code==='Space'){
@@ -153,6 +195,7 @@ export function controls(view,ui,pause,finish){
   })
   addEventListener('keyup',e=>{down.delete(e.code);if(e.code==='Space')held=false})
   function move(dt,reduced){
+    mouseFrame(dt)
     const key=k=>+down.has(k)
     turn((key('ArrowRight')-key('ArrowLeft'))*dt*1.92,(key('ArrowDown')-key('ArrowUp'))*dt*1.18)
     const x=jx+key('KeyD')-key('KeyA'),f=-jy+key('KeyW')-key('KeyS')
