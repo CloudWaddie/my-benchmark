@@ -10,7 +10,7 @@ const empty={image:black,crop:[.5,.5,1,1],shot:[0,0,0]}
 const surface=()=>document.createElement('canvas')
 const buffers=[surface(),surface()]
 
-export function roll({title,duration,shots,actors,captions,haptics,track,cover,shade,transitions,camera,overlay,gesture,timeOf}) {
+export function roll({title,duration,shots,actors,captions,haptics,track,cover,shade,transitions,camera,overlay,gesture,timeOf,captionFade}) {
   const film=projector(shade)
   const dust=document.getElementById('dust')
   const ctx=dust.getContext('2d')
@@ -88,5 +88,5 @@ export function roll({title,duration,shots,actors,captions,haptics,track,cover,s
     ctx.clearRect(0,0,w,h)
     if(!still)overlay(ctx,t,w,h,sound)
   }
-  start({title,duration,draw,resize,poster:cover.draw,captions,haptics,gesture})
+  start({title,duration,draw,resize,poster:cover.draw,captions,haptics,gesture,captionFade})
 }

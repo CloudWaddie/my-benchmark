@@ -13,7 +13,7 @@ const stamp=s=>`${pad(s/60)}:${pad(s%60)}`
 export const still=matchMedia('(prefers-reduced-motion: reduce)').matches
 export const pointer={x:.5,y:.5,down:false,moved:-10000}
 
-export function start({duration,title,captions,haptics,poster,draw,resize,gesture}) {
+export function start({duration,title,captions,haptics,poster,draw,resize,gesture,captionFade=[.51,.39]}) {
   const body=document.body, audio=$('audio'),dialog=document.querySelector('dialog')
   const nav=$('nav')
   nav.innerHTML=`<button id="back" aria-label="Back to title">${icons.back}<span>${title}</span></button>
@@ -193,7 +193,7 @@ export function start({duration,title,captions,haptics,poster,draw,resize,gestur
         caption.textContent=text
         caption.className=kind
       }
-      if(text)caption.style.opacity=Math.min(1,(t-from)/.51,(to-t)/.39)
+      if(text)caption.style.opacity=Math.min(1,(t-from)/captionFade[0],(to-t)/captionFade[1])
       if(!scrub)seek.value=t
       seek.style.setProperty('--at',`${t/duration*100}%`)
       if($('time').textContent!==stamp(t)){

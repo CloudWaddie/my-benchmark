@@ -6,6 +6,7 @@ Each film is drawn in real time in a browser, with a composed soundtrack and opt
 | --- | ---: | --- |
 | The Long Way Home | 6:36 | [6.3-astra-1/film/](6.3-astra-1/film/) |
 | One More Take | 8:48 | [6.3-astra-2/film/](6.3-astra-2/film/) |
+| The Long Queue | 9:00 | [6.3-astra-3/film/](6.3-astra-3/film/) |
 
 In a supported Android browser, use a direct HTTPS tab for vibration. System settings and embedded browsers may suppress it. All films play hands-free after a single tap. Tap the scene to reveal controls or scatter light. Space pauses/resumes, arrows seek, M mutes and F toggles fullscreen where supported. Tap the title-page emblem for music credits.
 
