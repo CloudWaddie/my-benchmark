@@ -1,4 +1,8 @@
-# Browser films
+# Browser films and a game
+
+**[Low Water](low-water/)** is a separate first-person 3D game for mobile and desktop. Enter the valley, walk wherever you like and hold Remember to see what stood there. Requires WebGL 2. From `low-water/`, run `npm ci` and `npm run dev`. See the [game notes](low-water/README.md) for production and offline builds.
+
+## Films
 
 Each film is drawn in real time in a browser, with a composed soundtrack and optional haptics. There are no external runtime assets. Serve the repository root over HTTP with byte ranges enabled, e.g. `npx serve .`, and open a film:
 
