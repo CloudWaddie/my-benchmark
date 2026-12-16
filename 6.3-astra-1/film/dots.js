@@ -5,13 +5,10 @@ function smooth(x) {
   return x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
 }
 
-function cover(ctx, img, w, h) {
-  const iw = img.naturalWidth || img.width;
-  const ih = img.naturalHeight || img.height;
-  const scale = Math.max(w / iw, h / ih);
-  ctx.fillStyle = "#0b121e";
-  ctx.fillRect(0, 0, w, h);
-  ctx.drawImage(img, (w - iw * scale) / 2, (h - ih * scale) / 2, iw * scale, ih * scale);
+function cover(ctx, { image, frame: [x, y, sw, sh] }, w, h) {
+  const { width, height } = image;
+  ctx.drawImage(image, (x - sw / 2) * width, (y - sh / 2) * height,
+    sw * width, sh * height, 0, 0, w, h);
 }
 
 function makeField(w, h) {
@@ -59,14 +56,13 @@ function makeField(w, h) {
     paths[j++] = .26 + .43 * rand() + .045 * Math.sin(wind);
   }
   const palette = new WeakMap();
-  function colors(image) {
-    const src = image.currentSrc || image.src;
-    const entry = palette.get(image);
-    if (entry && entry.src === src) return entry.colors;
-    cover(ctx, image, w, h);
+  function colors(layer) {
+    const entry = palette.get(layer.image);
+    if (entry) return entry;
+    cover(ctx, layer, w, h);
     const rgba = new Uint32Array(ctx.getImageData(0, 0, w, h).data.buffer);
     const swatches = samples.map(index => rgba[index]);
-    palette.set(image, { src, colors: swatches });
+    palette.set(layer.image, swatches);
     return swatches;
   }
   return { canvas, ctx, pixels, frame, paths, colors };

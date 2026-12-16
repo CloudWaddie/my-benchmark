@@ -96,11 +96,11 @@ function animate(index,id,local) {
 }
 
 function frameAt(index,t) {
-  if (index<0) return {image:black,frame:[.5,.5,1,1]}
+  if (index<0) return {image:black,frame:[.5,.5,1,1],shot:0,start:0}
   const [start,id,duration,kind] = shots[index]
   if (!id) return frameAt(-1,t)
   const image = animate(index,id,t-start)
-  if (typeof id==='string') return {image,frame:[.5,.5,1,1]}
+  if (typeof id==='string') return {image,frame:[.5,.5,1,1],shot:0,start}
   const portrait = screen.width<screen.height
   const ratio = screen.width / screen.height / 1.5
   const moveStart = start + (kind==='dots'?duration:0)
@@ -120,7 +120,7 @@ function frameAt(index,t) {
   const offset = reduced ? 0 : anchored
   const cx = .5+(fx-.5)*anchored*(portrait?1:.3)+offset*(cursor.x*.018+.01*Math.sin(t*.54))
   const cy = .5+(fy-.5)*anchored+offset*(cursor.y*.018+bob)
-  return {image,frame:[Math.max(w/2,Math.min(1-w/2,cx)),Math.max(h/2,Math.min(1-h/2,cy)),w,h]}
+  return {image,frame:[Math.max(w/2,Math.min(1-w/2,cx)),Math.max(h/2,Math.min(1-h/2,cy)),w,h],shot:id,start}
 }
 
 function flatFrame({image,frame:[x,y,w,h]}) {
@@ -168,27 +168,30 @@ export function render(t) {
   const b = frameAt(index,t)
   const a = outgoing || b
   const morph = kind==='dots' && amount<1 && a.image!==black && b.image!==black && !reduced
-  gpu.hidden = !project || morph
+  gpu.hidden = !project
   screen.hidden = !gpu.hidden
   words(t)
+  const w=screen.width,h=screen.height
+  if (morph) {
+    dots(flat,w,h,amount,a,b,id)
+    screen.frame=(screen.frame||0)+1
+    a.image=b.image=screen
+    a.frame=b.frame=[.5,.5,1,1]
+  }
   if (!gpu.hidden) {
     const style = {ink:1,sweep:2,burn:3,doors:4,pull:5,shutter:6}[kind]??0
     const i=Math.floor(t*10)
     const level=((energy[i]||0)*(1-(t*10-i))+(energy[i+1]||0)*(t*10-i))*.01
-    project(a,b,{time:t,local,amount,style,level,shot:Number(id)||0,ratio:gpu.width/gpu.height,motion:+!reduced},[cursor.x+.5,cursor.y+.5])
-  } else {
+    project(a,b,{time:t,amount,style,level,ratio:gpu.width/gpu.height,motion:+!reduced},[cursor.x+.5,cursor.y+.5])
+  } else if (!morph) {
     flat.save()
-    const w=screen.width,h=screen.height
-    if (morph) dots(flat,w,h,amount,a.image,b.image,id)
-    else {
-      if (amount<1) flatFrame(a)
-      if (amount<1 && !reduced) {
-        flat.beginPath()
-        flat.arc(w/2,h/2,amount*Math.hypot(w,h)*.55,0,Math.PI*2)
-        flat.clip()
-      } else flat.globalAlpha=amount
-      flatFrame(b)
-    }
+    if (amount<1) flatFrame(a)
+    if (amount<1 && !reduced) {
+      flat.beginPath()
+      flat.arc(w/2,h/2,amount*Math.hypot(w,h)*.55,0,Math.PI*2)
+      flat.clip()
+    } else flat.globalAlpha=amount
+    flatFrame(b)
     flat.restore()
   }
 }
