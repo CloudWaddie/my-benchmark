@@ -47,12 +47,8 @@ For a standalone film, see the individual project notes. The newer films use `pr
 
 ## Publish to GitHub Pages
 
-The site is published from the root of `gh-pages`. After building, publish the contents of `build/site`, including `.nojekyll` and `CNAME`, to that branch:
+In **Settings → Pages**, select **GitHub Actions** as the source. Set the custom domain to `bench.cloudwaddie.com`. The DNS CNAME for `bench` should point to `cloudwaddie.github.io`, without the repository name. Enable HTTPS once GitHub has issued its certificate.
 
-```sh
-npx --yes gh-pages@6.3.0 -d build/site --dotfiles
-```
-
-In **Settings → Pages**, select **Deploy from a branch → gh-pages → / (root)**. Set the custom domain to `bench.cloudwaddie.com`. The DNS CNAME for `bench` should point to `cloudwaddie.github.io`, without the repository name. Enable HTTPS once GitHub has issued its certificate.
+[Deploy Bench](.github/workflows/pages.yml) runs on every push to `main` or manually from **Actions → Deploy Bench → Run workflow**. It builds the same `build/site` folder as the local commands above and deploys that artifact directly to Pages. No branch of compiled files or personal access token is required.
 
 To add a work, register the model, type and title in [bench/catalog.js](bench/catalog.js), include a frame in `bench/covers/`, and add its output path in [build-site.mjs](build-site.mjs). The picker builds its filters from the catalog.
