@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <g fill="none" stroke="#3d46ed" stroke-width="4">
+    <path id="fan" d="M20 0v40M0 20h40"/>
+    <use href="#fan" transform="rotate(22.5 20 20)"/>
+    <use href="#fan" transform="rotate(45 20 20)"/>
+    <use href="#fan" transform="rotate(67.5 20 20)"/>
+  </g>
+</svg>

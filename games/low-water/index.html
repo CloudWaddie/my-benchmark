@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#0c141a">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Low Water</title>
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-DhNxeG0v.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-aeWkGYbZ.css">
+</head>
+<body data-mode="loading">
+  <canvas id="valley" aria-label="First person view of the valley"></canvas>
+  <div id="veil"></div>
+  <div id="loading">Low Water <span>Drawing the valley…</span></div>
+  <main id="title">
+    <div id="gauge"><svg viewBox="0 0 58 36" aria-hidden="true"><path d="M28 1h8M28 6h4M28 11h8M28 16h4M28 21h8M28 26h4M28 31h8M28 0v33M1 21q7-5 14 0t14 0 14 0 14 0M1 28q7-5 14 0t14 0 14 0 14 0"/></svg><span>St. Ilse Reservoir<br>October 2026</span></div>
+    <div id="mast">
+      <div class="over">A walk through a drowned town</div>
+      <h1>Low <i>Water</i></h1>
+      <button id="start"><span>Return to the valley</span><svg viewBox="0 0 32 16"><path d="M1 8h29m-8-7 8 7-8 7"/></svg></button>
+    </div>
+    <footer><span class="advice"><svg viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0118 0v4M3 15q0-2 2-2h2v8H5q-2 0-2-2zm18 0q0-2-2-2h-2v8h2q2 0 2-2z"/></svg>Headphones recommended</span><button id="credits">Credits</button></footer>
+  </main>
+  <div id="tools">
+    <button id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 10v4M6 6v12M10 2v20M14 8v8M18 4v16M22 10v4"/><path class="strike" d="M1 23 23 1"/></svg></button>
+    <button id="map" aria-label="Map and pause"><svg viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg></button>
+  </div>
+  <section id="walk">
+    <div id="capture" hidden>
+      <button id="lock">Capture mouse</button>
+      <span role="status" id="lockStatus"></span>
+    </div>
+    <div id="compass"><span id="arrow">↑</span><span id="toward"></span></div>
+    <div id="marker"><i></i><span></span></div>
+    <div id="hint"></div>
+    <div id="stick"><div></div></div>
+    <button id="remember" aria-pressed="false"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="17"/><path d="M2 22h40M8 22a14 14 0 0 0 28 0M12 26h20m-17 4h14m-11 4h8"/></svg><span>Remember</span></button>
+    <button id="finish" hidden>Call out</button>
+  </section>
+  <div id="words" role="status"></div>
+  <dialog id="pause">
+    <section>
+      <div class="over">St. Ilse &nbsp; / &nbsp; 1999</div>
+      <h2>Town map</h2>
+      <canvas id="plan" width="840" height="780" aria-label="Map of the valley, showing your position, facing and next destination"></canvas>
+      <div id="destination" class="over"></div>
+      <p id="guide"></p>
+      <p class="keys"></p>
+      <label><input type="checkbox" id="steady"> Reduce motion</label>
+      <label><input type="checkbox" id="toggle"> Tap to remember</label>
+      <label id="buzzOption"><input type="checkbox" id="buzz" checked> Vibration</label>
+      <div class="actions"><button id="resume">Keep walking</button><button id="exit">Title</button></div>
+    </section>
+  </dialog>
+  <dialog id="about">
+    <form method="dialog">
+      <h2>Low <i>Water</i></h2>
+      <p>An original story set in the fictional village of St. Ilse. All scenery, weather and animation are drawn in real time.</p>
+      <p><i>I knew where you were</i><br>Music for piano, strings and a whistle. Wind, footsteps and other sounds are synthesized as you walk.</p>
+      <small>Piano samples adapted from <a href="https://archive.org/details/SalamanderGrandPianoV3">Salamander Grand Piano v3</a> by Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>). Strings adapted from VSCO 2 Community Edition (CC0). Typeset in EB Garamond and IBM Plex Mono.</small>
+      <button>Back</button>
+    </form>
+  </dialog>
+</body>
+</html>

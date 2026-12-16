@@ -1,0 +1,47 @@
+@font-face{font-family:Display;src:url(fonts/bodoni-moda-latin-400-normal.woff2)}
+@font-face{font-family:Display;src:url(fonts/bodoni-moda-latin-400-italic.woff2);font-style:italic}
+@font-face{font-family:Story;src:url(fonts/eb-garamond-latin-400-normal.woff2)}
+@font-face{font-family:Story;src:url(fonts/eb-garamond-latin-400-italic.woff2);font-style:italic}
+@font-face{font-family:Controls;src:url(fonts/dm-sans-latin-400-normal.woff2)}
+@font-face{font-family:Mono;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2)}
+@font-face{font-family:Pen;src:url(fonts/caveat-latin-400-normal.woff2)}
+:root{--serif:Story;--sans:Controls;--ink:#fff1d6;--panel:#020d14}
+#credits svg{width:39px;height:29px}
+#credits span,.catalogue{font:12px Mono,monospace;text-transform:uppercase;letter-spacing:.18em}
+#credits span{font-size:11px;letter-spacing:.2em}
+.billing{position:absolute;top:49%;left:8.2%;transform:translateY(-45%)}
+.catalogue{display:flex;align-items:center;gap:14px;margin-left:.64em;color:#ffefda}
+.catalogue i{display:block;width:10px;height:10px;border-radius:50%;background:#ff593e;box-shadow:0 0 18px #ff592e77}
+h1{font:400 min(9.8vw,16.1vh)/.96 Display,serif;letter-spacing:-.076em;margin:.25em 0 .39em;text-shadow:0 .045em .32em #001015ab}
+h1 em{letter-spacing:-.087em;font-size:1.24em}
+#start{gap:16px;margin-left:.34em;font-size:18px}
+.play{display:grid;place-items:center;background:var(--ink);height:61px;width:61px;border-radius:50%;color:#051d24;transition:.4s}
+.play svg{height:24px;width:24px}
+#start:hover{opacity:1}
+#start:hover .play{transform:scale(1.09);box-shadow:0 0 0 11px #fff3d81b}
+#start time{font:14px Mono,monospace;border-left:1px solid #ffefda66;opacity:.82;padding-left:18px}
+.advice{position:absolute;left:var(--left);bottom:var(--base);display:flex;align-items:center;gap:11px;font-size:13px;opacity:.83;letter-spacing:.02em}
+.advice svg{width:19px;height:19px}
+.samples{font-size:13px}
+#shade{background:linear-gradient(0deg,#010408e6,#01040a99 17%,transparent 38%)}
+#caption{text-shadow:0 1px 4px #000,0 0 12px #000,0 0 32px #01040b}
+@media(max-aspect-ratio: 9/10){
+  .billing{top:12%;width:100%;left:0;transform:none;text-align:center}
+  .catalogue{font-size:clamp(9px,2.55vw,13px);justify-content:center;gap:8px}
+  .catalogue i{width:7px;height:7px}
+  h1{font-size:min(17.2vw,8.75vh);margin-top:.36em}
+  #start{position:fixed;left:50%;bottom:max(9.5%,calc(var(--base) + 34px));transform:translateX(-50%);margin:0;font-size:17px}
+  .play{width:54px;height:54px}
+  .advice{left:0;width:100%;justify-content:center;font-size:12px}
+  #credits span{display:none}
+  #credits svg{width:34px}
+}
+@media(max-height:540px) and (min-aspect-ratio:9/10){
+  #credits span{display:none}
+  .catalogue{font-size:9px}
+  h1{font-size:15vh;margin:.2em 0 .33em}
+  .billing{left:10%}
+  .play{width:40px;height:40px}
+  #start{font-size:15px}
+  .advice{font-size:11px}
+}

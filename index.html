@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f4">
+  <meta name="description" content="A creative benchmark for AI models. Watch short films and play games built with code in Capy.">
+  <title>Bench — Creative Benchmark</title>
+  <link rel="icon" href="./bench/mark.svg">
+  <link rel="stylesheet" href="./bench/style.css">
+  <script type="module" src="./bench/catalog.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="film" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6.5 4v16m11-16v16M2 9h4m-4 6h4m12-6h4m-4 6h4M6.5 12h11"/></symbol>
+    <symbol id="game" viewBox="0 0 24 24"><path d="M8 6h8c4 0 4.6 2.7 5.5 7.7 1.1 6.6-1.6 7.1-5.6 2.3H8.1c-4 4.8-6.7 4.3-5.6-2.3C3.4 8.7 4 6 8 6ZM6 11h4M8 9v4m7-1h.25m2.2-2h.25"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9.1 5v10L12 22l-9.1-5V7zM3.2 7.2 12 12l8.8-4.8M12 12v10"/></symbol>
+    <symbol id="tiles" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="rows" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.6M3 12h.6M3 19h.6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5 20 12 7 19.5Z" fill="currentColor"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+  </svg>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="./"><img src="./bench/mark.svg" width="34" height="34" alt="">Bench</a>
+      <button id="about">About</button>
+      <a class="source" href="https://github.com/CloudWaddie/my-benchmark" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <h1>Creative <em>Benchmark</em></h1>
+        <p>What can AI models make with code? Watch the films and play the games.</p>
+      </div>
+      <svg id="plot" viewBox="0 0 330 170" aria-hidden="true"></svg>
+    </section>
+    <div class="toolbar">
+      <div id="types" role="group" aria-label="Filter by type"></div>
+      <label class="model"><svg aria-hidden="true"><use href="#cube"/></svg><select aria-label="Filter by model" id="models"></select><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></label>
+      <div class="layouts" role="group" aria-label="Display as">
+        <button value="grid" aria-label="Grid view"><svg aria-hidden="true"><use href="#tiles"/></svg></button>
+        <button value="list" aria-label="List view"><svg aria-hidden="true"><use href="#rows"/></svg></button>
+      </div>
+    </div>
+    <div id="status" role="status"></div>
+    <section id="works" aria-label="Works"></section>
+    <div id="empty" hidden>No works match both filters. <button>Show all works</button></div>
+    <noscript>Enable JavaScript to browse the collection.</noscript>
+  </main>
+  <footer class="wrap"><span>Curated by CloudWaddie</span><a href="https://capy.ai/" target="_blank" rel="noopener">Built with Capy <svg aria-hidden="true"><use href="#external"/></svg></a></footer>
+  <dialog aria-labelledby="about-title">
+    <form method="dialog"><button aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></form>
+    <img src="./bench/mark.svg" width="36" height="36" alt="">
+    <h2 id="about-title">About <em>Bench</em></h2>
+    <p>Most benchmarks score a model’s answers. Here you can judge its creative decisions: how long a shot lasts, when the music falls silent, or what makes you turn down an empty street.</p>
+    <p>Edward set the briefs and directed revisions in Capy. The model on each work is the one that built it, not the independent reviewers. These are collaborative projects, not single-prompt tests.</p>
+    <p>Everything runs in your browser. Try headphones for the original scores.</p>
+    <a href="https://github.com/CloudWaddie/my-benchmark#how-we-made-it" target="_blank" rel="noopener">Read the process <svg aria-hidden="true"><use href="#external"/></svg></a>
+  </dialog>
+</body>
+</html>
