@@ -27,12 +27,13 @@ $('buzzOption').hidden=!haptics
 steady.checked=matchMedia('(prefers-reduced-motion:reduce)').matches
 let world,audio,muted=false,stage=0,memory=0,clock=0,weight=0,age=0,last=0
 let lines=[],subtitleAt=0,duration=0,current=null,cooldown=0,endingStart,performanceDebt=0,played=false,pending
+let lingering=false,wasRemembering=false
 const clamp=x=>Math.max(0,Math.min(1,x))
 const ease=x=>{x=clamp(x);return x*x*(3-2*x)}
 const blend=(a,b,t)=>a+(b-a)*ease(t)
 const distance=p=>Math.hypot(p[1]-view.x,p[2]-view.z)
-const near=p=>distance(p)<=p[3]&&(p!==route[3]||Math.abs(view.x+12)<4.2&&view.z< -16.15)
-const movement=coarse?'Left thumb to walk · Drag to look':'WASD to walk · Drag or arrows to look'
+const near=p=>distance(p)<=p[3]&&(p[4]!=='kitchen'||Math.abs(view.x+12)<4.2&&view.z< -16.15)
+const movement=()=>coarse&&!input.locked()?'Left thumb to walk · Drag to look':'WASD to walk · Mouse to look · Esc to pause'
 
 function vibrate(pulse){
   if(haptics&&$('buzz').checked&&!document.hidden)navigator.vibrate(pulse)
@@ -63,7 +64,7 @@ function speak(){
       seen.add(current)
       if(current===route[stage])stage++
     }
-    lines=[];current=null;cooldown=clock+.64
+    lines=[];current=null;lingering=false;cooldown=clock+.64
     caption()
   }
   return false
@@ -76,20 +77,28 @@ function location(){
 }
 function enter(place){
   say(place[5],place)
+  lingering=true
   const action=place[4]
-  if(action==='call'||action==='alone')audio?.whistle(action==='call',action==='call'?1.9:8.7)
-  else audio?.event(action)
+  if(place===route[stage]){
+    audio?.playground(stage)
+    if(stage<3)world.chase(stage,clock)
+  }
+  if(action==='call'){
+    audio?.whistle(true,lines[1][0]+.15)
+    audio?.answer(lines[2][0]+1.15,.82)
+  }else if(action==='alone')audio?.whistle(false,lines[2][0]+.14)
+  else audio?.event(action==='kitchen'?'home':action)
   vibrate([10,56,12])
 }
-function directions(p,walking,busy){
+function directions(p,walking,busy,path){
   const [label,x,z,,action]=p
   const nearby=near(p)
   const goal=route[stage]
-  const path=near(goal)?[[goal[1],goal[2]]]:guide(view,goal)
   const [u,v]=path[0]
   const bearing=Math.atan2(u-view.x,view.z-v)+view.yaw
   const end=action==='last'&&nearby&&!busy
   $('finish').hidden=!end
+  if(end)$('finish').textContent=input.locked()?'Enter · Call out':'Call out'
   $('arrow').style.transform=`rotate(${bearing}rad)`
   $('toward').textContent=goal[0]+(near(goal)?'':` · ${Math.ceil(distance(goal))} m`)
   $('compass').classList.toggle('quiet',!!current)
@@ -109,13 +118,13 @@ function directions(p,walking,busy){
     tag.style.transform=`translateX(${Math.max(side-pos,Math.min(0,innerWidth-side-pos))}px)`
   }
   let tip=''
-  if(!walking.walked&&age<18)tip=movement
-  else if(!walking.turned&&age<15)tip='Drag to look around'
+  if(!walking.walked&&age<18)tip=movement()
+  else if(!walking.turned&&age<15)tip=coarse&&!input.locked()?'Drag to look around':'Move the mouse to look around'
   if(nearby&&!current&&!end&&!pending){
-    tip=$('toggle').checked?'Tap Remember':coarse?'Hold Remember':'Hold Space to remember'
+    tip=coarse&&!input.locked()?'Tap Remember':'Press Space to remember'
     if(p!==goal)tip=label+' · '+tip
   }
-  else if(!tip&&!busy&&!end&&age<32)tip=coarse?'Follow the arrow · Tap the map for help':'Follow the arrow · M for map'
+  else if(!tip&&!busy&&!end&&age<42)tip=coarse&&!input.locked()?'Follow the footprints · Tap the map for help':'Follow the footprints · M for map'
   if(nearby&&busy&&current)tip=''
   hint.textContent=tip
 }
@@ -127,22 +136,25 @@ function showMap(){
   chart($('plan'),view,stage,seen)
   $('destination').textContent=route[stage][0]
   $('guide').textContent=[
-    'Start by the bus stop. You can remember anywhere. Hold the memory control near the marked places to recall a story.',
-    'Find the iron railings on the south side of the school. Walk close along them to hear the bars sing.',
-    'Follow the main street north to the fountain in the square.',
+    'Start by the bus stop. Tap Remember at a marked place to stay in the memory as the story unfolds. Hold it anywhere else to look back.',
+    'Follow the little footprints to the school. Walk close along the railings to hear the bars sing.',
+    'Cross the road to the red striped awning. We used to spend our pocket money there.',
+    'Follow the main street north to the bird on the fountain.',
+    'Turn west at the square. You’ll find the swings beyond the cinema.',
     'Walk through the open gate, then in the front door of the house. The kitchen is inside.',
     'Leni lived one house west. Go to her front step.',
     'The willow stands by the lake, just west of the pier.',
     'Walk out along the pier to finish, or stay as long as you like.'
   ][stage]
-  pause.querySelector('.keys').textContent=movement+(coarse?' · Hold the circle to remember.':' · Shift to run · Hold Space or toggle E to remember · Esc to return.')+' Small dots mark other memories.'
+  pause.querySelector('.keys').textContent=movement()+(coarse&&!input.locked()?' · Hold the circle to remember.':' · Shift to run · Hold Space or toggle E to remember · V for sound.')+' Small dots mark other memories.'
   pause.showModal()
 }
-function resume(){
+function resume(event){
   if(mode()!=='map')return
   pause.close()
   $('map').blur()
   state('walk')
+  input.capture(event)
   audio?.resume()
   last=performance.now()
 }
@@ -177,13 +189,14 @@ function home(){
   start.firstElementChild.textContent=played?'Walk again':'Return to the valley'
   state('title')
 }
-start.onclick=()=>{
+start.onclick=event=>{
   if(mode()!=='title')return
   start.blur()
   input.reset();seen.clear()
   pending=null
+  lingering=wasRemembering=false
   stage=memory=age=weight=cooldown=0
-  hint.textContent=movement
+  hint.textContent=movement()
   $('finish').hidden=true
   target.hidden=true
   Object.assign(view,{x:0,y:1.59,z:52,pitch:.025,yaw:-.39})
@@ -195,6 +208,7 @@ start.onclick=()=>{
   vibrate(13)
   say(arrival)
   state('walk')
+  input.capture(event)
   last=performance.now()
 }
 function finish(){
@@ -243,18 +257,23 @@ function walk(dt){
   const p=location()
   const busy=speak()
   if(pending&&(!near(pending)||pending!==p))pending=null
-  if(near(p)&&motion.showMemory&&p!==current&&p[4]!=='last')pending=p
+  if(current&&motion.showMemory&&!wasRemembering)lingering=false
+  if(!current&&near(p)&&motion.showMemory&&p[4]!=='last')pending=p
+  wasRemembering=motion.showMemory
   if(pending&&!busy&&clock>cooldown){
     enter(pending)
     pending=null
   }
-  const desired=motion.showMemory?1:0
-  memory=clamp(memory+(desired?1:-1)*dt*(steady.checked?5:1.46))
-  weight=clamp((stage-2)/3)
-  audio?.update(dt,motion.speed,view.x,view.z,memory,weight,+inside)
+  const desired=motion.showMemory||lingering
+  $('remember').setAttribute('aria-pressed',String(desired))
+  memory=clamp(memory+(desired?1:-1)*dt*(steady.checked?5:desired?1.22:.86))
+  weight=clamp((stage-4)/3)
+  audio?.update(dt,motion.speed,view.x,view.z,memory,stage,+inside)
   const pose={...view,y:view.y-(steady.checked?0:.34*ease(memory))}
-  world.draw(clock,pose,ease(memory),.23*weight*(1-memory),0,steady.checked)
-  directions(p,motion,busy)
+  const goal=route[stage]
+  const path=near(goal)?[[goal[1],goal[2]]]:guide(view,goal)
+  world.draw(clock,pose,ease(memory),.23*weight*(1-memory),0,steady.checked,current||near(goal)?null:path)
+  directions(p,motion,busy,path)
 }
 function frame(now){
   const gap=now-last

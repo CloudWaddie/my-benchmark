@@ -5,18 +5,36 @@ export function controls(view,ui,pause,finish){
   const down=new Set()
   const active=()=>document.body.dataset.mode==='walk'
   const stick=ui('stick'),thumb=stick.firstElementChild,remember=ui('remember')
+  const canvas=ui('valley')
+  const locked=()=>document.pointerLockElement===canvas
+  let captured=false,mouseLook=!touch
+  function capture(event){
+    if(event?.pointerType)mouseLook=event.pointerType==='mouse'
+    if(!mouseLook||!active()||locked()||!canvas.requestPointerLock)return
+    try{canvas.requestPointerLock()?.catch(()=>{})}catch{}
+  }
+  document.addEventListener('pointerlockchange',()=>{
+    const wasCaptured=captured
+    captured=locked()
+    document.body.classList.toggle('captured',captured)
+    if(captured&&!active())document.exitPointerLock()
+    if(wasCaptured&&!captured&&active())pause()
+  })
+  canvas.addEventListener('click',capture)
   if(touch)stick.style.display='flex'
   let jx=0,jy=0,stickId=null,lookId=null,holdId=null,lastX,lastY,held=false,latch=false
-  let vx=0,vz=0,stride=0,turned=false,walked=false
+  let vx=0,vz=0,stride=0,turned=false,walked=false,pressed=false
   function hold(){
+    pressed=true
     if(ui('toggle').checked)latch=!latch
     else held=true
   }
   function release(){
+    if(locked())document.exitPointerLock()
     jx=jy=vx=vz=0
     lookId=stickId=holdId=null
     thumb.style.transform=''
-    held=latch=false
+    pressed=held=latch=false
     down.clear()
     remember.setAttribute('aria-pressed','false')
   }
@@ -32,7 +50,7 @@ export function controls(view,ui,pause,finish){
     thumb.style.transform=`translate(${jx*r}px,${jy*r}px)`
   }
   document.addEventListener('pointerdown',e=>{
-    if(!active()||e.button!==0)return
+    if(!active()||e.button!==0||locked())return
     if(stick.contains(e.target)){
       if(stickId!==null)return
       stickId=e.pointerId
@@ -52,8 +70,12 @@ export function controls(view,ui,pause,finish){
     view.pitch=Math.max(-1.38,Math.min(1.36,view.pitch-dy))
     if(Math.abs(dx)+Math.abs(dy)>.001)turned=true
   }
+  document.addEventListener('mousemove',e=>{
+    if(!active()||(!locked()&&(!mouseLook||e.target!==canvas||e.buttons)))return
+    turn(e.movementX*.0026,e.movementY*.0026)
+  })
   document.addEventListener('pointermove',e=>{
-    if(!active())return
+    if(!active()||locked())return
     if(e.pointerId===stickId)return joystick(e)
     if(e.pointerId!==lookId)return
     const speed=e.pointerType==='mouse'?.0042:Math.min(.008,3.7/innerWidth)
@@ -66,18 +88,23 @@ export function controls(view,ui,pause,finish){
     if(e.pointerId===holdId){held=false;holdId=null}
   }
   for(const type of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(type,up)
-  remember.addEventListener('click',e=>{if(e.detail===0)latch=!latch})
+  function toggle(){
+    pressed=true
+    latch=!latch
+  }
+  remember.addEventListener('click',e=>{if(e.detail===0)toggle()})
   addEventListener('blur',release)
   addEventListener('keydown',e=>{
     if(!active()||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey)return
     if(['Space','Enter'].includes(e.code)&&e.target.closest('button,input'))return
     if(['KeyM','Escape','KeyP'].includes(e.code)){e.preventDefault();if(!e.repeat)pause();return}
+    if(e.code==='KeyV'&&!e.repeat)ui('sound').click()
     if(e.code==='Enter'&&!ui('finish').hidden){e.preventDefault();if(!e.repeat)finish();return}
     if(e.code==='Space'){
       e.preventDefault()
       if(!e.repeat)hold()
     }
-    if(e.code==='KeyE'&&!e.repeat)latch=!latch
+    if(e.code==='KeyE'&&!e.repeat)toggle()
     if(e.code.startsWith('Arrow'))e.preventDefault()
     down.add(e.code)
   })
@@ -104,11 +131,11 @@ export function controls(view,ui,pause,finish){
     const speed=distance/Math.max(dt,.0001)
     stride+=distance
     if(stride>2)walked=true
-    const showMemory=held||latch
-    remember.setAttribute('aria-pressed',String(showMemory))
+    const showMemory=held||latch||pressed
+    pressed=false
     view.y=1.59+Math.min(1,Math.max(0,-view.z-63))*.1
     if(!reduced)view.y+=.024*Math.min(speed/3,1)*Math.sin(stride*4.8)
     return {walked,turned,speed,showMemory}
   }
-  return {move,release,reset}
+  return {move,release,reset,capture,locked}
 }

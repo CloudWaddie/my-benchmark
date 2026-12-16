@@ -550,7 +550,7 @@ export function children() {
   group.add(...runners.map((r) => r.root));
   group.visible = false;
   let origin = null;
-  function update(time, memory, ending = 0) {
+  function update(time, memory, ending = 0, chase = null) {
     const opacity = smoothstep(memory, 0.065, 0.85) * (1 - smoothstep(ending, 0, 0.64));
     if (opacity <= 0) {
       group.visible = false;
@@ -558,11 +558,12 @@ export function children() {
       return;
     }
     if (origin === null) origin = time;
-    const elapsed = (time - origin) % 18;
+    const elapsed = chase===null?(time-origin)%18:(chase-.62)*.89;
     group.visible = false;
     runners.forEach(({ root, run }, i) => {
       const t = elapsed - 0.58 * i;
-      const alpha = opacity * smoothstep(t, 0, 0.38) * (1 - smoothstep(t, 5.01, 6.04));
+      const fade=chase===null?smoothstep(t,5.01,6.04):smoothstep(t,3.1,3.95)
+      const alpha = opacity * smoothstep(t, 0, 0.38) * (1 - fade);
       root.visible = alpha > 0.001;
       if (root.visible) {
         group.visible = true;

@@ -7,6 +7,7 @@ import {lens} from './lens.js'
 import {children} from './children.js'
 import {lake} from './lake.js'
 import {flock} from './flock.js'
+import {trail} from './trail.js'
 
 export function build(canvas){
   const renderer=new T.WebGLRenderer({canvas,alpha:false,antialias:false,powerPreference:'high-performance'})
@@ -16,8 +17,14 @@ export function build(canvas){
   const terrain=ground(),atmosphere=sky()
   const landscape=[terrain,atmosphere,lake(),flock()]
   const runners=children()
-  runners.group.position.set(-1,0,27)
+  const prints=trail()
+  scene.add(prints.mesh)
   scene.add(runners.group)
+  let raceAt=-10,race
+  function chase(stage,time){
+    raceAt=time
+    race=[[3.48,46.2,.49],[-13.6,32,-Math.PI/2],[3.8,25.5,.22]][stage]
+  }
   for(const thing of landscape)scene.add(thing.group||thing.mesh)
   const light=daylight(renderer,terrain,scene)
   const post=lens(renderer)
@@ -42,10 +49,16 @@ export function build(canvas){
   function quality(){
     if(scale>.6){scale*=.8;resize()}
   }
-  function draw(time,view,memory,ending=0,fade=0,reduced=false){
+  function draw(time,view,memory,ending=0,fade=0,reduced=false,path=null){
     camera.position.set(view.x,view.y,view.z)
     camera.rotation.set(view.pitch,view.yaw,view.roll||0,'YXZ')
-    runners.update(time,memory,ending)
+    const elapsed=time-raceAt
+    const racing=elapsed<7
+    const [x,z,yaw]=racing?race:[-1,27,0]
+    runners.group.position.set(x,0,z)
+    runners.group.rotation.y=yaw
+    runners.update(time,memory,ending,racing?elapsed:null)
+    prints.update(view,path,time,1-.64*memory,reduced)
     const running=runners.group.visible
     post.draw(scene,camera,i=>{
       runners.group.visible=running&&!!i
@@ -54,5 +67,5 @@ export function build(canvas){
       for(const obj of landscape)obj.update(time,i,ending,camera)
     },time,memory,ending,fade,reduced)
   }
-  return {draw,camera,quality}
+  return {draw,camera,quality,chase}
 }

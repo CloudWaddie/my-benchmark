@@ -31,6 +31,12 @@ footer{position:absolute;left:var(--x);bottom:var(--base);right:var(--x);justify
 .advice svg{width:18px}
 #tools{position:absolute;top:var(--y);right:var(--x);gap:5px}
 #tools button{background:#050c115c;border:1px solid #fff1;border-radius:50%;backdrop-filter:blur(4px)}
+.captured #tools button:after{position:absolute;top:calc(100% + 3px);font:11px Chart,monospace;text-shadow:0 1px 4px #000}
+.captured #map:after{content:'M'}
+.captured #sound:after{content:'V'}
+.captured #remember span:before{content:'Space · ';white-space:pre}
+.captured #remember span{white-space:nowrap}
+.captured #stick{display:none!important}
 [aria-pressed=true] .strike{display:none}
 #walk{pointer-events:none}
 #walk button,#stick{pointer-events:auto}

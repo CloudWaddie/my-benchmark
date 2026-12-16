@@ -16,11 +16,14 @@ npm run dev
 | | Desktop | Touch |
 |---|---|---|
 | Walk | W A S D, Shift for faster movement | Left thumb stick; push to the edge to hurry |
-| Look | Drag or use the arrows | Drag the view, including while holding Remember |
+| Look | Move the mouse or use the arrows | Drag the view, including while holding Remember |
 | Remember | Hold Space, or toggle with E | Hold the circle, or enable tap mode on the map |
 | Pause and map | M or Esc | Map icon |
+| Toggle sound | V | Sound icon |
 
-The compass points along the walkable route. The map shows the main destination and small dots for other memories. Remember works anywhere. Use it near a place when the diamond lights up to hear the town and read a fragment. Once the text starts you can let go. The last action is explicit; wander as long as you want before then. Leaving for the title resets the walk. Vibration is optional in supported Android browsers.
+Starting or resuming with the mouse captures it for free look. Esc releases it and pauses. Click **Keep walking** to recapture it. If the browser blocks mouse capture, move over the scene to look or click the scene to retry. Press Enter when prompted at the end of the walk.
+
+Follow the little footprints and compass, or leave the path at any time. The map shows the main destination and small dots for other memories. Hold Remember anywhere to see the living town. At a lit diamond, one press carries the memory through the story; press again to return to the present. The last action is explicit; wander as long as you want before then. Leaving for the title resets the walk. Vibration is optional in supported Android browsers.
 
 ## Production notes
 

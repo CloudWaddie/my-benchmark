@@ -23,7 +23,7 @@ export function soundtrack(){
   const duck=ctx.createGain()
   bus.gain.value=0;bus.connect(duck);duck.connect(output)
   let final=false,endingAt,playing=false,stopped=false
-  let lastPast=false,bar=-1,part=0
+  let lastPast=false,bar=-1,part=-1
   const stems=['valley','remember','return','end'].map(name=>{
     const volume=ctx.createGain()
     const source=ctx.createBufferSource()
@@ -77,30 +77,51 @@ export function soundtrack(){
     oscillator.connect(gain);gain.connect(effects)
     oscillator.start(t);oscillator.stop(t+hold+.3)
   }
-  function whistle(answer=true,delay=.2){
+  function answer(delay,gain=1){
+    ring(89,delay,.23,.033*gain)
+    ring(88,delay+.32,.33,.034*gain)
+    ring(86,delay+.8,.92,.039*gain)
+  }
+  function whistle(reply=true,delay=.2){
     const now=ctx.currentTime
     duck.gain.cancelScheduledValues(now)
     duck.gain.setTargetAtTime(.65,now+Math.max(0,delay-.25),.09)
-    duck.gain.setTargetAtTime(1,now+delay+(answer?3.6:1.15),.43)
+    duck.gain.setTargetAtTime(1,now+delay+(reply?3.6:1.15),.43)
     ring(81,delay,.24,.047)
     ring(88,delay+.36,.71,.037)
-    if(answer){
-      ring(89,delay+1.78,.23,.033)
-      ring(88,delay+2.1,.33,.034)
-      ring(86,delay+2.58,.92,.039)
+    if(reply)answer(delay+1.78)
+  }
+  function playground(stage){
+    const tune=[
+      [74,81,null,83,81],
+      [74,81,86,null,83,81,78],
+      [74,78,81,83,null,86,83,81],
+      [],
+      [81,78,74,null,76,78,81,83,81,null,78,76,74]
+    ][stage]
+    if(!tune)return
+    for(const [i,key] of tune.entries()){
+      if(!key)continue
+      const at=.74+i*.335+(i%2)*.054
+      ring(key,at,1.16,.029,true)
+      ring(key+12,at,.36,.008,true)
+      ring(key+7,at+.325,1.4,.006,true)
     }
   }
-  function update(dt,speed,x,z,past,weight,inside){
+  function update(dt,speed,x,z,past,stage,inside){
     wind?.update(dt,speed,x,z,past,inside)
     if(final)return
-    if((past>.52)!==lastPast){
-      lastPast=!lastPast
-      wind?.event(lastPast?'enter':'leave')
-      stems[1].volume.setTargetAtTime(+lastPast,ctx.currentTime,lastPast?.22:.55)
-    }
-    if(part!==weight){
-      part=weight
-      stems[2].volume.setTargetAtTime(weight,ctx.currentTime,1.8)
+    if((past>.52)!==lastPast||part!==stage){
+      const changed=part!==stage
+      if((past>.52)!==lastPast)wind.event(past>.52?'enter':'leave')
+      lastPast=past>.52
+      part=stage
+      const piano=[.39,.47,.52,.63,.74,.85,.95,1,.54][stage]
+      const strings=[.14,.21,.31,.41,.57,.77,.9,1,.34][stage]
+      const bass=[0,0,0,0,.08,.3,.58,.97,.32][stage]
+      stems[0].volume.setTargetAtTime(piano,ctx.currentTime,.88)
+      stems[1].volume.setTargetAtTime(strings*(lastPast?1:stage>=5?.34:0),ctx.currentTime,changed?1.33:.52)
+      stems[2].volume.setTargetAtTime(bass,ctx.currentTime,stage===8?.75:2.15)
     }
     const pick=Math.abs(z-30.5)<1.58?Math.round((x+13.64)/.36):-1
     if(pick!==bar&&notes[pick]&&(lastPast||![3,9,10,17,21].includes(pick))){
@@ -123,7 +144,7 @@ export function soundtrack(){
     if(stems[3].source.buffer)startCoda()
     if(playing)for(const s of stems.slice(0,3))if(s.source.buffer)s.source.stop(endingAt+3)
   }
-  return {update,finish,whistle,
+  return {update,finish,whistle,answer,playground,
     event:name=>wind?.event(name),
     mute:value=>output.gain.setTargetAtTime(value?0:.84,ctx.currentTime,.06),
     pause:()=>ctx.suspend(),resume:()=>ctx.resume(),

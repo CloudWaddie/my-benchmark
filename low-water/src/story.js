@@ -7,21 +7,38 @@ export const route=[
   ['Bus stop',4.54,46,4.6,'find',[
     'I used to save the seat beside me for Leni.',
     'She lived next door. We got on at the same stop.',
-    'I’d run ahead of her so I could do it.'
+    'I’d run ahead of her so I could do it.',
+    'Every morning she’d look up and down the empty bus.',
+    '“Sorry,” she’d say. “Is anybody sitting here?”'
   ]],
   ['School railings',-9.5,30.5,5.5,'gate',[
     'We played these railings with a spoon on the way home.',
-    'Leni did the low end. I did the high end.',
-    'On the last day they let us take our coat hooks home.'
+    'Leni played the low end. I did the high end.',
+    'She always finished with a little bow to the cows.',
+    'Then we’d go and spend our concert money.'
+  ]],
+  ['Corner shop',5.9,24,4,'find',[
+    'One ice lolly. We broke it on this step.',
+    'Whoever broke it had to let the other one choose.',
+    'Leni used to lick the big half before she offered it to me.',
+    'I always took it anyway.'
   ]],
   ['Fountain',0,0,5.45,'call',[
     'From her window Mum could whistle me home for tea.',
     'Two notes from her. Three from me, to say I’d heard.',
-    'She could tell where I was by how long it took me to get back.'
+    'One day Leni learnt to do my three.',
+    'For the rest of that summer Mum had two of me.'
   ]],
-  ['Our kitchen',-12,-20.5,3.88,'home',[
+  ['Swings',-26,-5.6,4.4,'gate',[
+    'We could make the frame walk if we swung together.',
+    'We were going to get it all the way to my house.',
+    'When we came back in the morning it was always in the same place.',
+    'Years later Dad told me he used to come down after dark and put it back.'
+  ]],
+  ['Our kitchen',-12,-20.5,3.88,'kitchen',[
     'At Leni’s I could get a glass of water in the dark. Left of the sink.',
-    'The last thing Mum packed was the kettle.',
+    'We were in and out of each other’s houses all day.',
+    'On moving day, Mum left the kettle out till the very last box.',
     'Leni came in through the back and asked if we could play hide-and-seek.',
     'I said there wasn’t time. She said, “That’s why.”'
   ]],
@@ -52,10 +69,6 @@ export const traces=[
     'We’d buy one ticket. Halfway through we’d swap.',
     'For years I thought every film started with somebody in trouble.'
   ]],
-  ['Shop',5.9,24,4,'find',[
-    'We split an ice lolly on the edge of that step.',
-    'The one who broke it had to let the other choose.'
-  ]],
   ['Telephone',5.1,5.5,3,'find',[
     'Our new phone numbers were written on the backs of our hands.',
     'When I rang, she said, “Come over.”',
@@ -64,10 +77,6 @@ export const traces=[
   ['Chapel steps',13,-4.1,4.5,'gate',[
     'They moved the graves up the hill in June.',
     'My grandad got a better view. Gran said he’d have liked to see it.'
-  ]],
-  ['Swings',-26,-5.6,4.4,'gate',[
-    'We could make the frame walk if we swung together.',
-    'We meant to get it all the way to my house.'
   ]],
   ['Washing line',-18,-27,4,'home',[
     'There used to be a path through the sheets to Leni’s kitchen.',
@@ -94,9 +103,10 @@ export const traces=[
 export const goodbye=[
   [1.2,6,'Her father found her. He carried her up the hill.'],
   [7,11.8,'She waved at me through the back window of their car.'],
-  [13.3,16.9,'Leni lives in Graz now.'],
-  [17.9,23,'In June I went to see her for the first time in twenty-seven years.'],
-  [24,28,'We sat up talking in her kitchen till it got light.'],
+  [12.7,16.9,'In June I went to see Leni in Graz. It had been twenty-seven years.'],
+  [17.4,21.4,'She pointed at the empty chair beside me.'],
+  [21.95,25.1,'“Sorry. Is anybody sitting here?”'],
+  [25.6,29.05,'We talked in her kitchen all night.'],
   [29.37,35.2,'At about four I got up to get us both a glass of water.'],
   [36.4,41.3,'I reached to the left of the sink. There was a window.'],
   [43.6,50.5,'I had to ask her which cupboard.']
