@@ -7,19 +7,37 @@ export function controls(view,ui,pause,finish){
   const stick=ui('stick'),thumb=stick.firstElementChild,remember=ui('remember')
   const canvas=ui('valley')
   const locked=()=>document.pointerLockElement===canvas
+  const notice=ui('capture'),retry=ui('lock'),message=ui('lockStatus')
   let captured=false,mouseLook=!touch
+  let timer
+  function blocked(){
+    clearTimeout(timer)
+    if(!mouseLook||!active()||locked())return
+    notice.hidden=false
+    retry.hidden=!canvas.requestPointerLock
+    message.textContent=!canvas.requestPointerLock?'Mouse capture unavailable. Use a desktop browser or the arrow keys.':
+      window.top!==window?'Open the game in a new tab to capture the mouse.':
+      'Allow mouse capture in site settings, then retry. Arrow keys also work.'
+  }
   function capture(event){
     if(event?.pointerType)mouseLook=event.pointerType==='mouse'
-    if(!mouseLook||!active()||locked()||!canvas.requestPointerLock)return
-    try{canvas.requestPointerLock()?.catch(()=>{})}catch{}
+    if(!mouseLook||!active()||locked())return
+    if(!canvas.requestPointerLock)return blocked()
+    clearTimeout(timer)
+    timer=setTimeout(blocked,1800)
+    try{canvas.requestPointerLock()?.catch(blocked)}catch{blocked()}
   }
+  document.addEventListener('pointerlockerror',blocked)
   document.addEventListener('pointerlockchange',()=>{
+    clearTimeout(timer)
     const wasCaptured=captured
     captured=locked()
+    notice.hidden=true
     document.body.classList.toggle('captured',captured)
     if(captured&&!active())document.exitPointerLock()
     if(wasCaptured&&!captured&&active())pause()
   })
+  retry.onclick=event=>{capture(event);retry.blur()}
   canvas.addEventListener('click',capture)
   if(touch)stick.style.display='flex'
   let jx=0,jy=0,stickId=null,lookId=null,holdId=null,lastX,lastY,held=false,latch=false
@@ -30,6 +48,8 @@ export function controls(view,ui,pause,finish){
     else held=true
   }
   function release(){
+    clearTimeout(timer)
+    notice.hidden=true
     if(locked())document.exitPointerLock()
     jx=jy=vx=vz=0
     lookId=stickId=holdId=null
@@ -93,11 +113,15 @@ export function controls(view,ui,pause,finish){
     latch=!latch
   }
   remember.addEventListener('click',e=>{if(e.detail===0)toggle()})
-  addEventListener('blur',release)
+  addEventListener('blur',()=>{
+    if(locked())pause()
+    else {down.clear();held=false;vx=vz=jx=jy=0}
+  })
   addEventListener('keydown',e=>{
     if(!active()||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey)return
     if(['Space','Enter'].includes(e.code)&&e.target.closest('button,input'))return
     if(['KeyM','Escape','KeyP'].includes(e.code)){e.preventDefault();if(!e.repeat)pause();return}
+    if(e.code==='KeyL'&&!e.repeat)capture()
     if(e.code==='KeyV'&&!e.repeat)ui('sound').click()
     if(e.code==='Enter'&&!ui('finish').hidden){e.preventDefault();if(!e.repeat)finish();return}
     if(e.code==='Space'){

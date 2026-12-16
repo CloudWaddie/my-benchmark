@@ -200,6 +200,8 @@ start.onclick=event=>{
   $('finish').hidden=true
   target.hidden=true
   Object.assign(view,{x:0,y:1.59,z:52,pitch:.025,yaw:-.39})
+  state('walk')
+  input.capture(event)
   try{
     audio=soundtrack()
     audio.mute(muted)
@@ -207,8 +209,6 @@ start.onclick=event=>{
   }catch(e){console.warn('Audio unavailable',e)}
   vibrate(13)
   say(arrival)
-  state('walk')
-  input.capture(event)
   last=performance.now()
 }
 function finish(){
