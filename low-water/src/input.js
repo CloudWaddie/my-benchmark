@@ -10,7 +10,19 @@ export function controls(view,ui,pause,finish){
   const notice=ui('capture'),retry=ui('lock'),message=ui('lockStatus')
   let captured=false,mouseLook=!touch||matchMedia('(any-pointer:fine)').matches
   const lockOption=ui('mouseLock'),report=ui('motionReport')
-  report.hidden=!new URLSearchParams(location.search).has('input')
+  const query=new URLSearchParams(location.search)
+  report.hidden=!query.has('input')
+  const preference='low-water.mouse'
+  let mode=query.get('look')
+  try{mode??=localStorage.getItem(preference)}catch{}
+  lockOption.checked=mode!=='free'
+  let testLock=!mode,walkTime=0,lockTravel=0
+  function chooseLock(enabled){
+    lockOption.checked=enabled
+    testLock=false
+    try{localStorage.setItem(preference,enabled?'locked':'free')}catch{}
+  }
+  lockOption.onchange=()=>chooseLock(lockOption.checked)
   ui('mouseOption').hidden=!canvas.requestPointerLock||!mouseLook
   const delta=()=>({x:0,y:0,events:0,travel:0})
   const streams={mousemove:delta(),pointermove:delta(),pointerrawupdate:delta()}
@@ -33,16 +45,12 @@ export function controls(view,ui,pause,finish){
   function capture(event){
     if(event?.pointerType)mouseLook=event.pointerType==='mouse'
     if(event?.type==='keydown')mouseLook=true
-    if(!mouseLook||!active()||locked())return
+    if(!mouseLook||!active()||locked()||!lockOption.checked)return
     if(!canvas.requestPointerLock)return blocked()
     clearTimeout(timer)
     timer=setTimeout(blocked,1800)
     try{
-      const request=canvas.requestPointerLock({unadjustedMovement:true})
-      request?.catch(error=>{
-        if(error.name!=='NotSupportedError'||!active())return blocked()
-        return canvas.requestPointerLock()
-      }).catch(blocked)
+      canvas.requestPointerLock()?.catch(blocked)
     }catch{blocked()}
   }
   document.addEventListener('pointerlockerror',blocked)
@@ -50,13 +58,14 @@ export function controls(view,ui,pause,finish){
     clearTimeout(timer)
     const wasCaptured=captured
     captured=locked()
+    walkTime=lockTravel=0
     clearMouse()
     notice.hidden=true
     document.body.classList.toggle('captured',captured)
     if(captured&&!active())document.exitPointerLock()
     if(wasCaptured&&!captured&&active()&&lockOption.checked)pause()
   })
-  retry.onclick=event=>{capture(event);retry.blur()}
+  retry.onclick=event=>{chooseLock(true);capture(event);retry.blur()}
   canvas.addEventListener('click',capture)
   if(touch)stick.style.display='flex'
   let jx=0,jy=0,stickId=null,lookId=null,holdId=null,lastX,lastY,held=false,latch=false
@@ -125,24 +134,35 @@ export function controls(view,ui,pause,finish){
     if(e.pointerType==='mouse')mouseLook=true
     if(!mouseLook)return
     if(!e.buttons){
-      const dx=mouseX===undefined?e.movementX||0:e.clientX-mouseX
-      const dy=mouseY===undefined?e.movementY||0:e.clientY-mouseY
+      const dx=mouseX===undefined?0:e.clientX-mouseX
+      const dy=mouseY===undefined?0:e.clientY-mouseY
+      if(dx||dy)method='free look'
+      travel+=Math.abs(dx)+Math.abs(dy)
       turn(dx*.0042,dy*.0042)
     }
     mouseX=e.clientX;mouseY=e.clientY
   }
   for(const type of Object.keys(streams))addEventListener(type,mouse,true)
+  document.addEventListener('mouseleave',clearMouse)
   function mouseFrame(dt){
     if(locked()){
       for(const [name,stream] of Object.entries(streams)){
         if(!stream.x&&!stream.y)continue
         method=name
         travel+=Math.abs(stream.x)+Math.abs(stream.y)
+        lockTravel+=Math.abs(stream.x)+Math.abs(stream.y)
         turn(stream.x*.0026,stream.y*.0026)
         break
       }
       clearMouse()
-    }else if(mouseLook&&mouseX!==undefined&&!lockOption.checked){
+      if(testLock&&lockTravel<8){
+        if(['KeyW','KeyA','KeyS','KeyD'].some(code=>down.has(code)))walkTime+=dt
+        if(walkTime>=2.5){
+          lockOption.checked=false
+          document.exitPointerLock()
+        }
+      }
+    }else if(mouseLook&&mouseX!==undefined&&!lockOption.checked&&!lookId){
       const edge=x=>Math.sign(x)*Math.max(0,Math.abs(x)-.84)/.16
       turn(edge(2*mouseX/innerWidth-1)*dt*2.2,edge(2*mouseY/innerHeight-1)*dt*1.25)
     }
@@ -179,7 +199,7 @@ export function controls(view,ui,pause,finish){
     if(['Space','Enter'].includes(e.code)&&e.target.closest('button,input'))return
     if(['KeyM','Escape','KeyP'].includes(e.code)){e.preventDefault();if(!e.repeat)pause();return}
     if(e.code==='KeyL'&&!e.repeat){
-      lockOption.checked=!locked()
+      chooseLock(!locked())
       if(locked())document.exitPointerLock()
       else capture(e)
     }
